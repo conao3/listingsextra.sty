@@ -1,4 +1,12 @@
-# listingsextra.sty
+<p align="center"><img src="docs/assets/banner.png" alt="listingsextra.sty: Extra language definition for listings.sty" width="880"></p>
+
+<p align="center"><strong>Extra language definition for listings.sty</strong></p>
+
+<p align="center"><a href="LICENSE"><img src="https://img.shields.io/github/license/conao3/listingsextra.sty" alt="License"></a> <a href="https://github.com/conao3/listingsextra.sty/stargazers"><img src="https://img.shields.io/github/stars/conao3/listingsextra.sty?style=flat" alt="GitHub stars"></a></p>
+
+<p align="center"><a href="#installation">Installation</a> | <a href="#usage">Usage</a> | <a href="#license">License</a></p>
+
+<h1>listingsextra.sty</h1>
 
 Additional language definitions for the LaTeX [listings](https://ctan.org/pkg/listings) package.
 
