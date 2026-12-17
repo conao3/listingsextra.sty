@@ -52,6 +52,15 @@ const greeting = async (name) => {
 - LaTeX2e
 - listings package
 
+## Development
+
+The package loads the `listings` dependency automatically; loading it explicitly
+first is also supported. Run `make check` with `pdflatex` and `listings`
+installed (`texlive-latex-base` and `texlive-latex-recommended` on Ubuntu)
+to compile a smoke document with shell escape disabled. The test checks JavaScript
+keyword, literal, and built-in styles, then verifies that switching to
+`fundamental` does not preserve those styles.
+
 ## License
 
 GPL-3.0. See [LICENSE](LICENSE) for details.

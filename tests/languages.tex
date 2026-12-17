@@ -1,0 +1,42 @@
+\documentclass{article}
+\usepackage{listingsextra}
+
+\newcount\KeywordHits
+\newcount\LiteralHits
+\newcount\BuiltinHits
+
+\newcommand{\MarkKeyword}{\global\advance\KeywordHits by 1\relax\bfseries}
+\newcommand{\MarkLiteral}{\global\advance\LiteralHits by 1\relax\bfseries}
+\newcommand{\MarkBuiltin}{\global\advance\BuiltinHits by 1\relax\bfseries}
+
+\lstset{
+  basicstyle=\ttfamily,
+  keywordstyle=[1]\MarkKeyword,
+  keywordstyle=[2]\MarkLiteral,
+  keywordstyle=[3]\MarkBuiltin
+}
+
+\begin{document}
+\begin{lstlisting}[language=js]
+const result = Promise.resolve(true);
+\end{lstlisting}
+\ifnum\KeywordHits=0
+  \PackageError{listingsextra-test}{JavaScript keyword style was not used}{}
+\fi
+\ifnum\LiteralHits=0
+  \PackageError{listingsextra-test}{JavaScript literal style was not used}{}
+\fi
+\ifnum\BuiltinHits=0
+  \PackageError{listingsextra-test}{JavaScript built-in style was not used}{}
+\fi
+
+\KeywordHits=0
+\LiteralHits=0
+\BuiltinHits=0
+\begin{lstlisting}[language=fundamental]
+const result = Promise.resolve(true);
+\end{lstlisting}
+\ifnum\numexpr\KeywordHits+\LiteralHits+\BuiltinHits\relax>0
+  \PackageError{listingsextra-test}{Plain text retained JavaScript highlighting}{}
+\fi
+\end{document}
